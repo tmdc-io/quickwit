@@ -1,5 +1,5 @@
 # Base image digests: run `make update-docker-base-digests` before release builds.
-FROM node:24@sha256:6b33b0be1647d1a577f9cebb6c8fc2587cc02c98c9956af8d0289df1791a3d10 AS ui-builder
+FROM node:24@sha256:cc20f01f0ea153efb1ec65804424f45637920784bba93874171d228c386fcb5f AS ui-builder
 
 COPY quickwit/quickwit-ui /quickwit/quickwit-ui
 
@@ -9,7 +9,7 @@ RUN touch .gitignore_for_build_directory \
     && NODE_ENV=production make install build
 
 
-FROM rust:bookworm@sha256:1b9dc70890ec494e466c87f5ad41ad544bfb30ea6acc99a3e068c47a4ae3f23e AS bin-builder
+FROM rust:bookworm@sha256:49b7b30d7c9511319995d1d5f6ad7a1859588064d6d8cb67dac487c548d71d86 AS bin-builder
 
 ARG CARGO_FEATURES=release-feature-set
 ARG CARGO_PROFILE=release
@@ -23,8 +23,9 @@ ENV QW_COMMIT_HASH=$QW_COMMIT_HASH
 ENV QW_COMMIT_TAGS=$QW_COMMIT_TAGS
 ENV LAMBDA_ZIP_PATH=$LAMBDA_ZIP_PATH
 
+ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get -y update \
-    && apt-get -y upgrade \
+    && apt-get -y dist-upgrade \
     && apt-get -y install --no-install-recommends \
     ca-certificates \
     clang \
@@ -61,8 +62,9 @@ LABEL maintainer="Quickwit, Inc. <hello@quickwit.io>"
 LABEL org.opencontainers.image.vendor="Quickwit, Inc."
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 
+ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get -y update \
-    && apt-get -y upgrade \
+    && apt-get -y dist-upgrade \
     && apt-get -y install --no-install-recommends \
     ca-certificates \
     libssl3 \
