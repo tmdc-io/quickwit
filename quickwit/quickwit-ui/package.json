@@ -42,7 +42,7 @@
     "styled-icons": "10.47.1",
     "swagger-ui-react": "5.32.0",
     "typescript": "5.9.3",
-    "vite": "7.3.7"
+    "vite": "7.3.8"
   },
   "resolutions": {
     "@asamuzakjp/css-color": "7.0.1",
@@ -51,19 +51,21 @@
     "@types/react-dom": "19.2.3",
     "@ungap/structured-clone": "1.3.1",
     "@babel/plugin-transform-modules-systemjs": "7.29.4",
-    "axios": "1.20.0",
+    "axios": "1.21.0",
     "browserslist": "4.28.7",
-    "dompurify": "3.4.18",
+    "cross-spawn": "7.1.1",
+    "dompurify": "3.5.0",
     "follow-redirects": "1.16.2",
     "form-data": "4.0.6",
-    "glob": "14.0.2",
-    "minimatch": "11.0.1",
+    "glob": "14.0.6",
+    "minimatch": "11.0.8",
+    "parse5": "8.1.1",
     "immutable": "3.8.4",
     "js-yaml": "4.3.2",
     "nanoid": "3.3.18",
     "postcss": "8.5.23",
     "source-map-js": "1.2.2",
-    "ws": "8.21.0"
+    "ws": "8.23.0"
   },
   "scripts": {
     "start": "vite",
