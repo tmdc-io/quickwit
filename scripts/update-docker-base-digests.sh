@@ -52,7 +52,7 @@ pin_from_line() {
 }
 
 echo "Resolving Docker Hub manifest digests..."
-pin_from_line Dockerfile node:24 node:24
+pin_from_line Dockerfile node:26 node:26
 pin_from_line Dockerfile rust:bookworm rust:bookworm
 pin_from_line Dockerfile debian:bookworm-slim debian:bookworm-slim
 pin_from_line distribution/docker/ubuntu/Dockerfile ubuntu:noble ubuntu:noble
