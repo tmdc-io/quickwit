@@ -1,5 +1,5 @@
 # Base image digests: run `make update-docker-base-digests` before release builds.
-FROM node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS ui-builder
+FROM node:latest@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS ui-builder
 
 COPY quickwit/quickwit-ui /quickwit/quickwit-ui
 
