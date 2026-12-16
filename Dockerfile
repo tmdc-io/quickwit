@@ -5,7 +5,9 @@ COPY quickwit/quickwit-ui /quickwit/quickwit-ui
 
 WORKDIR /quickwit/quickwit-ui
 
-RUN touch .gitignore_for_build_directory \
+# Official node:26 images ship npm only; quickwit-ui Makefile expects yarn 1.x.
+RUN npm install -g yarn@1.22.22 \
+    && touch .gitignore_for_build_directory \
     && NODE_ENV=production make install build
 
 
