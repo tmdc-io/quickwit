@@ -4,3 +4,4 @@
 distribution/ecs/** export-ignore
 build/cross-images/** export-ignore
 docs/assets/sqs-file-source.tf export-ignore
+quickwit/resources/tests/tls/** export-ignore

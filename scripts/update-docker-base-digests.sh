@@ -40,7 +40,7 @@ pin_from_line() {
 	# image_tag is escaped for use in the regex (only [a-z0-9:./-] today).
 	local before
 	before="$(grep -E "^FROM ${image_tag}@sha256:" "$file" | head -1 || true)"
-	perl -pi -e "s/^FROM ${image_tag}\@sha256:[a-f0-9]+/FROM ${image_tag}\@${digest}/g" "$file"
+	perl -pi -e 's/^FROM \Q'"${image_tag}"'\E\@sha256:[a-f0-9]+/FROM '"${image_tag}"'\@'"${digest}"'/g' "$file"
 	local after
 	after="$(grep -E "^FROM ${image_tag}@sha256:" "$file" | head -1 || true)"
 
@@ -52,9 +52,9 @@ pin_from_line() {
 }
 
 echo "Resolving Docker Hub manifest digests..."
-pin_from_line Dockerfile node:24 node:24
+pin_from_line Dockerfile node:26.15.0 node:26.15.0
 pin_from_line Dockerfile rust:bookworm rust:bookworm
 pin_from_line Dockerfile debian:bookworm-slim debian:bookworm-slim
 pin_from_line distribution/docker/ubuntu/Dockerfile ubuntu:noble ubuntu:noble
 
-echo "Done. Rebuild the image and rescan for OS CVEs after Debian publishes fixes."
+echo "Done. Rebuild the image and rescan for OS CVEs after base image updates."
